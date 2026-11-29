@@ -234,3 +234,10 @@ body{font-style:normal}
 .catalog-hero{height:220px!important;min-height:220px!important;box-sizing:border-box!important;padding:0!important;display:flex!important;align-items:center!important}
 .catalog-hero h1{margin:0!important;font-size:clamp(32px,4vw,48px)!important;line-height:1.2!important}
 @media(max-width:640px){.catalog-hero{height:180px!important;min-height:180px!important;padding:0!important}}
+
+/* Mobile catalog filters: approved two-row layout; preserve existing colors and states. */
+@media(max-width:640px){
+ .catalog-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .catalog-controls .filter-btn{width:100%;min-width:0;padding:13px 8px;min-height:46px}
+ .catalog-controls .filter-btn:first-child{grid-column:1/-1}
+}
