@@ -9,7 +9,7 @@
  .site-header .nav{display:none!important;position:absolute;top:100%;left:-15px;right:-15px;width:auto!important;z-index:20;margin:0!important;padding:14px 15px 18px!important;background:#fff;box-shadow:0 10px 20px rgba(0,20,40,.12);border-top:1px solid #e8ebee;flex-direction:column!important;align-items:stretch!important;gap:0!important}
  .site-header .nav.open{display:flex!important}
  .site-header .nav a{display:block;padding:12px 8px;font-size:16px!important;font-weight:700!important;line-height:1.35!important;color:#14283b!important}
- .site-header .nav .mobile-dealer-link{display:block!important;background:#ed2535;color:#fff!important;text-align:center;border-radius:4px;margin-top:12px;padding:13px 15px;font-size:14px!important;font-weight:700!important}
+ .site-header .nav .mobile-dealer-link{display:inline-block!important;align-self:flex-start;width:auto!important;max-width:100%;background:#ed2535;color:#fff!important;text-align:center;border-radius:4px;margin-top:12px;padding:11px 18px;font-size:14px!important;font-weight:700!important}
  .footer .footer-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:20px!important;row-gap:20px!important}
  .footer .footer-grid>div:first-child{grid-column:1/-1;margin:0!important;padding:0!important}
  .footer .footer-grid>div:first-child .footer-logo{margin:0!important;padding:0!important}
