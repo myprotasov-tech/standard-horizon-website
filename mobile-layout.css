@@ -1,0 +1,20 @@
+/* Approved shared mobile header and footer, 2026-11-29. Desktop layouts unchanged. */
+.site-header .mobile-dealer-link{display:none}
+@media(max-width:640px){
+ .site-header .header-inner{height:64px!important;min-height:64px!important;padding:8px 0!important;gap:12px!important;flex-wrap:wrap!important;align-content:center!important;position:relative}
+ .site-header .logo{flex:0 1 auto;min-width:0}
+ .site-header .logo img{display:block;width:min(200px,calc(100vw - 100px))!important;max-width:100%!important;max-height:48px!important;height:auto!important;object-fit:contain}
+ .site-header .header-inner>.dealer-btn{display:none!important}
+ .site-header .mobile-menu{display:flex!important;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;margin-left:auto!important;border:1px solid #e4e8ec;border-radius:6px;background:transparent;color:#14283b;cursor:pointer;font-size:23px}
+ .site-header .nav{display:none!important;position:absolute;top:100%;left:-15px;right:-15px;width:auto!important;z-index:20;margin:0!important;padding:14px 15px 18px!important;background:#fff;box-shadow:0 10px 20px rgba(0,20,40,.12);border-top:1px solid #e8ebee;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+ .site-header .nav.open{display:flex!important}
+ .site-header .nav a{display:block;padding:12px 8px;font-size:16px!important;font-weight:700!important;line-height:1.35!important;color:#14283b!important}
+ .site-header .nav .mobile-dealer-link{display:block!important;background:#ed2535;color:#fff!important;text-align:center;border-radius:4px;margin-top:12px;padding:13px 15px;font-size:14px!important;font-weight:700!important}
+ .footer .footer-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:20px!important;row-gap:20px!important}
+ .footer .footer-grid>div:first-child{grid-column:1/-1;margin:0!important;padding:0!important}
+ .footer .footer-grid>div:first-child .footer-logo{margin:0!important;padding:0!important}
+ .footer .footer-grid>div:first-child>p{display:none!important}
+ .footer .footer-grid>div:nth-child(3){order:4}
+ .footer .footer-grid>div:nth-child(4){order:3}
+ .footer .footer-logo img{width:200px!important;max-width:100%!important;height:auto!important}
+}
