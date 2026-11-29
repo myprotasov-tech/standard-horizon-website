@@ -218,3 +218,6 @@ body{font-style:normal}
  .site-header .nav a{display:block;padding:12px 8px}
  .site-header .nav .mobile-dealer-link{display:block!important;background:var(--brand-red);color:#fff!important;text-align:center;border-radius:4px;margin-top:12px;padding:13px 15px;font-size:14px!important;font-weight:700!important}
 }
+
+/* Mobile footer: the brand descriptor is redundant below the logo. Desktop unchanged. */
+@media(max-width:640px){.footer .footer-grid>div:first-child>p{display:none!important}}
