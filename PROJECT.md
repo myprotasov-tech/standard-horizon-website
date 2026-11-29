@@ -82,3 +82,6 @@ Updated: 2026-11-25. This document records approved decisions from project discu
 - **2026-11-25 catalog copy:** User confirmed fixed-mount visual correction, then requested exact descriptions for GX1400, GX2410GPS/E and GX6000E. Updated three model descriptions in `catalog/index.html` (commit `48173a4`), retaining user wording. Published verification pending.
 
 - **2026-11-25 HX40E accessories:** enlarged accessory cards to 3 columns desktop, 2 tablet, 1 narrow mobile; 225px image area. Added 13 manufacturer-hosted image references from standardhorizon.co.uk HX40E page (commits `128e149`, `847d3c0`). Hand strap and user manual remain placeholders. Images are currently external hotlinks, not yet copied to repository; MH-73 photo source is labeled MH-73 and should be confirmed as MH-73A4B before final approval.
+
+## Approved mobile site header/footer — 2026-11-29
+Shared `mobile-layout.css` linked on index.html, about.html, where-to-buy.html, dealer.html, contact.html, catalog/index.html, products/HX40E.html. On <=640px: 64px header, left 200px logo, right menu, dealer CTA within menu; footer descriptor hidden, logo full row, links in two columns with Contact before Information. Desktop styles unchanged. Future pages must include shared stylesheet and mobile dealer link in nav.
