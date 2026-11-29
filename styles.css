@@ -204,3 +204,17 @@ body{font-style:normal}
 @media(max-width:640px){
   .site-header .logo img,.footer .footer-logo img{width:200px!important;max-width:100%!important;height:auto!important}
 }
+
+/* Compact mobile homepage header: logo and menu in one row, dealer CTA in menu. */
+.site-header .mobile-dealer-link{display:none}
+@media(max-width:640px){
+ .site-header .header-inner{height:64px!important;min-height:64px;padding:8px 0!important;gap:12px;flex-wrap:wrap;align-content:center;position:relative}
+ .site-header .logo{flex:0 1 auto;min-width:0}
+ .site-header .logo img{width:min(200px,calc(100vw - 100px))!important;max-height:48px;object-fit:contain}
+ .site-header .header-inner>.dealer-btn{display:none!important}
+ .site-header .mobile-menu{display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;margin-left:auto;border:1px solid #e4e8ec;border-radius:6px;color:#14283b;cursor:pointer}
+ .site-header .nav{display:none!important;position:absolute;top:100%;left:-15px;right:-15px;width:auto;z-index:20;margin:0;padding:14px 15px 18px;background:#fff;box-shadow:0 10px 20px rgba(0,20,40,.12);border-top:1px solid #e8ebee;flex-direction:column;align-items:stretch;gap:0}
+ .site-header .nav.open{display:flex!important}
+ .site-header .nav a{display:block;padding:12px 8px}
+ .site-header .nav .mobile-dealer-link{display:block!important;background:var(--brand-red);color:#fff!important;text-align:center;border-radius:4px;margin-top:12px;padding:13px 15px;font-size:14px!important;font-weight:700!important}
+}
