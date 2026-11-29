@@ -229,3 +229,6 @@ body{font-style:normal}
  .footer .footer-grid>div:first-child .footer-logo{margin:0;padding:0}
  .footer .footer-grid>div:first-child>p{display:none!important}
 }
+
+/* Mobile footer only: show Contact before Information; desktop order unchanged. */
+@media(max-width:640px){.footer .footer-grid>div:nth-child(3){order:4}.footer .footer-grid>div:nth-child(4){order:3}}
