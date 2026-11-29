@@ -221,3 +221,11 @@ body{font-style:normal}
 
 /* Mobile footer: the brand descriptor is redundant below the logo. Desktop unchanged. */
 @media(max-width:640px){.footer .footer-grid>div:first-child>p{display:none!important}}
+
+/* Mobile footer: give the logo its own compact row, avoiding an empty grid cell beneath it. */
+@media(max-width:640px){
+ .footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:20px}
+ .footer .footer-grid>div:first-child{grid-column:1/-1;margin:0;padding:0}
+ .footer .footer-grid>div:first-child .footer-logo{margin:0;padding:0}
+ .footer .footer-grid>div:first-child>p{display:none!important}
+}
