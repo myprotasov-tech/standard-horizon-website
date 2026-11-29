@@ -18,3 +18,8 @@
  .footer .footer-grid>div:nth-child(4){order:3}
  .footer .footer-logo img{width:200px!important;max-width:100%!important;height:auto!important}
 }
+
+/* Approved compact desktop dealer CTA: header only, preserve brand color. */
+@media(min-width:641px){
+ .site-header .header-inner>.dealer-btn{font-size:13px!important;font-weight:700!important;line-height:1.25!important;padding:10px 15px!important;border-radius:4px!important;letter-spacing:0!important}
+}
