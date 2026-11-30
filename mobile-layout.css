@@ -23,3 +23,30 @@
 @media(min-width:641px){
  .site-header .header-inner>.dealer-btn{font-size:13px!important;font-weight:700!important;line-height:1.25!important;padding:10px 15px!important;border-radius:4px!important;letter-spacing:0!important}
 }
+
+/* Site-wide primary action palette: matches catalog orange (#f36a10). */
+:root{--action-orange:#f36a10;--action-orange-hover:#d94f00}
+.site-header .header-inner>.dealer-btn,
+.site-header .nav .mobile-dealer-link,
+.hero .primary-btn,
+.dealer-action,.dealer-submit,
+.contact-submit,.brand-cta,
+.where-partner a,.where-help a,
+.hx-copy .hx-doc-button,
+.outline-orange{
+ background:var(--action-orange)!important;
+ color:#fff!important;
+ border-color:var(--action-orange)!important;
+}
+.site-header .header-inner>.dealer-btn:hover,
+.site-header .nav .mobile-dealer-link:hover,
+.hero .primary-btn:hover,
+.dealer-action:hover,.dealer-submit:hover,
+.contact-submit:hover,.brand-cta:hover,
+.where-partner a:hover,.where-help a:hover,
+.hx-copy .hx-doc-button:hover,
+.outline-orange:hover{
+ background:var(--action-orange-hover)!important;
+ border-color:var(--action-orange-hover)!important;
+ color:#fff!important;
+}
