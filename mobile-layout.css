@@ -72,3 +72,6 @@
 .footer .footer-grid h3{color:#f36a10!important}
 .footer .footer-grid a:not(.footer-logo){color:#fff}
 .footer .footer-grid a:not(.footer-logo):hover,.footer .footer-grid a:not(.footer-logo):focus-visible{color:#f36a10!important}
+
+/* Distributor attribution under footer logo, visible on desktop and mobile. */
+.footer .footer-grid>div:first-child>p.footer-distributor{display:block!important;color:#fff;font-size:13px;line-height:1.55;max-width:320px;margin:12px 0 0}
