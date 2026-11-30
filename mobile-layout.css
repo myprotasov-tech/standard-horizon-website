@@ -67,3 +67,8 @@
 .where-help{border-left-color:#f36a10}
 .where-card button{border-color:#f36a10;color:#f36a10}
 .where-card button:hover{background:#f36a10;color:white}
+
+/* Footer: orange section headings and hover states, white links at rest. */
+.footer .footer-grid h3{color:#f36a10!important}
+.footer .footer-grid a:not(.footer-logo){color:#fff}
+.footer .footer-grid a:not(.footer-logo):hover,.footer .footer-grid a:not(.footer-logo):focus-visible{color:#f36a10!important}
