@@ -50,3 +50,6 @@
  border-color:var(--action-orange-hover)!important;
  color:#fff!important;
 }
+
+/* About block CTA: solid orange without contrasting outline. */
+.about .outline-orange{border:0!important;}
