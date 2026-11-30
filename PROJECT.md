@@ -85,3 +85,6 @@ Updated: 2026-11-25. This document records approved decisions from project discu
 
 ## Approved mobile site header/footer — 2026-11-29
 Shared `mobile-layout.css` linked on index.html, about.html, where-to-buy.html, dealer.html, contact.html, catalog/index.html, products/HX40E.html. On <=640px: 64px header, left 200px logo, right menu, dealer CTA within menu; footer descriptor hidden, logo full row, links in two columns with Contact before Information. Desktop styles unchanged. Future pages must include shared stylesheet and mobile dealer link in nav.
+
+## Site-wide button palette — 2026-11-30
+User approved using catalog orange #f36a10 for primary CTA buttons throughout the site, hover #d94f00. Implemented shared overrides in mobile-layout.css and refreshed stylesheet version in seven HTML pages (commit 3af7ab1 for CSS). Back-to-top remains separately approved adaptive white/blue outline. Live visual verification pending.
