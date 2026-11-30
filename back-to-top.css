@@ -3,5 +3,5 @@
 .back-to-top.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
 .back-to-top:hover{background:#174d73}.back-to-top:focus-visible{outline:3px solid #e83b4b;outline-offset:3px}.back-to-top svg{display:block;width:22px;height:22px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
 /* Mobile: transparent outline instead of an opaque button, keeping footer text readable. */
-@media(max-width:600px){.back-to-top{right:16px;bottom:16px;background:transparent;border:1.5px solid #fff;color:#fff;box-shadow:none;mix-blend-mode:normal}.back-to-top:hover{background:transparent}}
+@media(max-width:600px){.back-to-top{right:16px;bottom:16px;background:transparent;border:1.5px solid #0b2c48;color:#0b2c48;box-shadow:none;mix-blend-mode:normal}.back-to-top:hover{background:transparent}.back-to-top.over-footer{border-color:#fff;color:#fff}}
 @media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
