@@ -243,3 +243,7 @@ body{font-style:normal}
 .hx-details .hx-acc-info--name-only::before,.hx-details .hx-acc-info--name-only::after{content:none!important;display:none!important}
 .hx-details .hx-acc-info--name-only{display:flex;align-items:flex-start}
 .hx-details .hx-acc-info--name-only p{margin:0!important}
+
+/* Selected HX40E detail tab uses the site accent orange. */
+.hx-details [role="tab"][aria-selected="true"]{border-bottom-color:#f36a10!important}
+.hx-details [role="tab"]:focus-visible{outline-color:#f36a10!important}
