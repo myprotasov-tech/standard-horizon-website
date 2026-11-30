@@ -53,3 +53,17 @@
 
 /* About block CTA: solid orange without contrasting outline. */
 .about .outline-orange{border:0!important;}
+
+/* Unified orange accent palette; leave product imagery and logo artwork untouched. */
+:root{--brand-red:#f36a10}
+.section-title::after,.orange-rule{background:#f36a10!important}
+.product span,.catalog-link,.catalog-card .more,.brand-eyebrow,.brand-products strong,
+.hx-overline,.hx-copy em{color:#f36a10!important}
+.arrow{background:#f36a10!important}
+.site-header .nav a:hover,.site-header .nav a:focus-visible{color:#f36a10!important}
+.catalog-card[data-href]:focus-visible{outline-color:#f36a10!important}
+.dealer-kicker,.dealer-label{color:#f36a10}
+.dealer-note{border-left-color:#f36a10}
+.where-help{border-left-color:#f36a10}
+.where-card button{border-color:#f36a10;color:#f36a10}
+.where-card button:hover{background:#f36a10;color:white}
