@@ -8,14 +8,16 @@
   button.setAttribute('title','Наверх');
   button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
   document.body.appendChild(button);
-  const footer=document.querySelector('.footer');
+  const darkSections=[...document.querySelectorAll('.footer, section.about')];
   const update=()=>{
     button.classList.toggle('is-visible',window.scrollY>120);
-    if(!footer){button.classList.remove('over-footer');return;}
-    const buttonRect=button.getBoundingClientRect();
-    const footerRect=footer.getBoundingClientRect();
-    const centerY=buttonRect.top+buttonRect.height/2;
-    button.classList.toggle('over-footer',centerY>=footerRect.top&&centerY<=footerRect.bottom);
+    const rect=button.getBoundingClientRect();
+    const x=rect.left+rect.width/2;
+    const y=rect.top+rect.height/2;
+    button.classList.toggle('over-footer',darkSections.some(section=>{
+      const bounds=section.getBoundingClientRect();
+      return x>=bounds.left&&x<=bounds.right&&y>=bounds.top&&y<=bounds.bottom;
+    }));
   };
   window.addEventListener('scroll',update,{passive:true});
   window.addEventListener('pageshow',update);
