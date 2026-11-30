@@ -8,9 +8,18 @@
   button.setAttribute('title','Наверх');
   button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
   document.body.appendChild(button);
-  const update=()=>button.classList.toggle('is-visible',window.scrollY>120);
+  const footer=document.querySelector('.footer');
+  const update=()=>{
+    button.classList.toggle('is-visible',window.scrollY>120);
+    if(!footer){button.classList.remove('over-footer');return;}
+    const buttonRect=button.getBoundingClientRect();
+    const footerRect=footer.getBoundingClientRect();
+    const centerY=buttonRect.top+buttonRect.height/2;
+    button.classList.toggle('over-footer',centerY>=footerRect.top&&centerY<=footerRect.bottom);
+  };
   window.addEventListener('scroll',update,{passive:true});
   window.addEventListener('pageshow',update);
+  window.addEventListener('resize',update,{passive:true});
   update();
   button.addEventListener('click',()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 })();
