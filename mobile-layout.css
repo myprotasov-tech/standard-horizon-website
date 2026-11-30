@@ -75,3 +75,7 @@
 
 /* Distributor attribution under footer logo, visible on desktop and mobile. */
 .footer .footer-grid>div:first-child>p.footer-distributor{display:block!important;color:#fff;font-size:13px;line-height:1.55;max-width:320px;margin:12px 0 0}
+
+/* Keep distributor attribution within the visible footer logo width. */
+.footer .footer-grid>div:first-child>p.footer-distributor{width:285px!important;max-width:100%!important;box-sizing:border-box;font-size:12px!important;line-height:1.55!important;overflow-wrap:normal}
+@media(max-width:640px){.footer .footer-grid>div:first-child>p.footer-distributor{width:200px!important;max-width:100%!important;font-size:11px!important;line-height:1.5!important}}
