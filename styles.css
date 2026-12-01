@@ -265,3 +265,31 @@ body{font-style:normal}
 
 /* Make handheld radio more prominent without changing the approved fixed banner. */
 .categories .category.category-final.handheld{background-size:100% 100%!important;background-position:center!important}
+
+
+/* Mobile category alignment: prevent grid tracks or tiles from overflowing the viewport. */
+@media (max-width:760px) {
+  .categories.container {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:calc(100% - 30px)!important;
+    max-width:calc(100% - 30px)!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    gap:20px!important;
+    overflow:visible;
+  }
+  .categories.container > a.category.category-final {
+    display:block!important;
+    box-sizing:border-box!important;
+    min-width:0!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    aspect-ratio:16/9!important;
+    background-size:100% 100%!important;
+    background-position:center!important;
+    border-radius:8px!important;
+  }
+}
