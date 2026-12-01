@@ -293,3 +293,11 @@ body{font-style:normal}
     border-radius:8px!important;
   }
 }
+
+/* Crop the narrow left-edge artifact baked into the fixed-category banner on phones. */
+@media(max-width:760px){
+ .categories.container > a.category.category-final.fixed{
+   background-size:106% 100%!important;
+   background-position:right center!important;
+ }
+}
