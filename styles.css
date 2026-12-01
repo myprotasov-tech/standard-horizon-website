@@ -258,3 +258,7 @@ body{font-style:normal}
 /* Center the CTA arrow vertically in each category banner. */
 .categories .category.category-unified .category-unified-arrow{position:absolute!important;top:50%!important;left:0!important;margin:0!important;transform:translateY(-50%)!important}
 .categories .category.category-unified .category-unified-copy{height:100%!important;top:0!important;padding-top:9%!important;box-sizing:border-box!important}
+
+/* Final image-only category tiles: text and arrows are already in the supplied images. */
+.categories .category.category-final{background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;position:relative!important}
+.categories .category.category-final::before,.categories .category.category-final::after{content:none!important;display:none!important;background:none!important}
