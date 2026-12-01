@@ -1,0 +1,8 @@
+/* Shared site typography — single font family across all pages. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--site-font:'Inter',Arial,Helvetica,sans-serif}
+html,body,button,input,textarea,select{font-family:var(--site-font)!important}
+body{font-family:var(--site-font)!important}
+body :is(h1,h2,h3,h4,h5,h6,p,a,span,div,li,td,th,label,strong,b,button,input,textarea,select){font-family:inherit}
+.categories .category.category-unified .category-unified-copy{font-family:var(--site-font)!important;font-weight:700!important;letter-spacing:-.5px!important}
+.categories .category.category-unified .category-unified-copy strong{font-weight:700!important}
