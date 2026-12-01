@@ -88,3 +88,15 @@ Shared `mobile-layout.css` linked on index.html, about.html, where-to-buy.html, 
 
 ## Site-wide button palette — 2026-11-30
 User approved using catalog orange #f36a10 for primary CTA buttons throughout the site, hover #d94f00. Implemented shared overrides in mobile-layout.css and refreshed stylesheet version in seven HTML pages (commit 3af7ab1 for CSS). Back-to-top remains separately approved adaptive white/blue outline. Live visual verification pending.
+
+
+## Status update — 2026-12-01: banners, Bitrix24, Timeweb
+
+- User approved homepage category banners. Left handheld banner is `HX891BT_navy.webp` (uploaded by user and referenced in `index.html`, commit `f932fc6`); right fixed banner remains unchanged. Do not replace either without approval.
+- Bitrix24 portal: `compas-r.bitrix24.ru`. CRM form named `STANDARD HORIZON — Стать дилером` (form embed identifier `inline/11/5uffdi`); it was tested working, but user rejected embedded form's design and Bitrix24 branding. **Do not re-embed the Bitrix24 iframe/form.**
+- User explicitly chose the original custom-styled dealer form. Restored in `dealer.html` (commit `d09bba4`), preserving its design. User confirmed to proceed with API integration.
+- API implementation work: `bitrix-api/worker.js` is a Cloudflare Workers reference example only; `bitrix-api/README.md` documents it. `dealer-api.js` is a frontend client with **empty `DEALER_API_ENDPOINT`**, so submissions are deliberately disabled. `dealer.html` references `dealer-api.js` and requires comment (commit `41d78fe`). **No live CRM API integration is deployed or tested yet.**
+- User chose **Timeweb Cloud** as API hosting instead of Cloudflare. **Existing server**, confirmed in Timeweb panel screenshot on 2026-12-01: `WEBHOSTCR`, public IP `92.255.76.79`, Ubuntu, 1 vCPU / 1 GB RAM / 15 GB NVMe, green running status. Do not propose creating another server without reason.
+- Next: inspect existing server access/deployment method, adapt server-side handler for Timeweb (e.g. lightweight Node/Python service), configure HTTPS endpoint and reverse proxy, securely store Bitrix24 webhook secret on server, update `dealer-api.js` endpoint, test lead creation. Do not request secrets in chat or commit them to GitHub. Consider bot/rate protection and actual personal-data consent/privacy policy before enabling public intake.
+- Important: current custom form uses combined contact field, while CRM form was configured with separate Name and Surname. API mapping needs verification. CRM source display label was `standardhorizon.ru`; API must use actual source ID. The CRM-form duplicate merging setting does not automatically apply to direct `crm.lead.add` API calls.
+- User expects `PROJECT.md` to be maintained after significant changes and consulted at the start of new chats. Existing older sections may describe historical designs and are not necessarily the latest; deployed files on `main` remain authoritative.
