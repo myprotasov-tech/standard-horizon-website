@@ -262,3 +262,6 @@ body{font-style:normal}
 /* Final image-only category tiles: text and arrows are already in the supplied images. */
 .categories .category.category-final{background-size:100% 100%!important;background-position:center!important;background-repeat:no-repeat!important;position:relative!important}
 .categories .category.category-final::before,.categories .category.category-final::after{content:none!important;display:none!important;background:none!important}
+
+/* Make handheld radio more prominent without changing the approved fixed banner. */
+.categories .category.category-final.handheld{background-size:118% 118%!important;background-position:88% 53%!important}
