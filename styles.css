@@ -264,4 +264,4 @@ body{font-style:normal}
 .categories .category.category-final::before,.categories .category.category-final::after{content:none!important;display:none!important;background:none!important}
 
 /* Make handheld radio more prominent without changing the approved fixed banner. */
-.categories .category.category-final.handheld{background-size:145% 145%!important;background-position:93% 65%!important}
+.categories .category.category-final.handheld{background-size:100% 100%!important;background-position:center!important}
