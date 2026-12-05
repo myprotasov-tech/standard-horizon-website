@@ -123,3 +123,12 @@ User approved using catalog orange #f36a10 for primary CTA buttons throughout th
 
 ### Continuation protocol
 Resume **Nginx HTTPS reverse-proxy step** first, one terminal command or edit at a time, with screenshots as the user prefers. Do not repeat completed API setup or ask for the webhook secret.
+
+
+## Status update — 2026-12-05: Nginx public endpoint and dealer form code
+- On Timeweb, user added `location = /api/lead` inside the HTTPS Nginx server, proxying POST to `http://127.0.0.1:3000/api/lead`. Initial `nginx -t` failed because backup `/etc/nginx/sites-enabled/default.backup` was loaded as a duplicate site; moved to `/root/nginx-default.backup`. Retest passed, `sudo systemctl reload nginx` succeeded.
+- Public POST `https://standardhorizon.ru/api/lead` with `{}` returned HTTP 400 and `{"error":"All fields are required"}`, proving Nginx → Node routing. **Real CRM lead creation is still untested.**
+- Inspected current GitHub `dealer.html` and `dealer-api.js`: form had combined `contact`, `region`, and empty API endpoint, JS checked `result.ok` instead of server `result.success`.
+- Updated `dealer.html` (commit `3a4257b`) to separate required `name`, `lastName`, `city`, preserve original styling, clarify required comment, bump JS version. Updated `dealer-api.js` (commit `96c3d9c`) to POST seven fields to same-origin `/api/lead`, validate consent, ignore honeypot, block double submits while pending, expect `success:true`, display status and reset on success.
+- **Deployment not verified**: GitHub changes do not necessarily synchronize with Timeweb. Check live `dealer.html` and `dealer-api.js` versions and deploy carefully before a controlled real lead test.
+- **Not production-ready until** privacy-policy placeholder replaced with actual policy and legally appropriate consent, server-side anti-spam/rate limiting and duplicate mitigation implemented, and end-to-end CRM test confirmed. Client-only honeypot and disabled button are not server-side protections.
