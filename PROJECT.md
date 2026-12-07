@@ -132,3 +132,43 @@ Resume **Nginx HTTPS reverse-proxy step** first, one terminal command or edit at
 - Updated `dealer.html` (commit `3a4257b`) to separate required `name`, `lastName`, `city`, preserve original styling, clarify required comment, bump JS version. Updated `dealer-api.js` (commit `96c3d9c`) to POST seven fields to same-origin `/api/lead`, validate consent, ignore honeypot, block double submits while pending, expect `success:true`, display status and reset on success.
 - **Deployment not verified**: GitHub changes do not necessarily synchronize with Timeweb. Check live `dealer.html` and `dealer-api.js` versions and deploy carefully before a controlled real lead test.
 - **Not production-ready until** privacy-policy placeholder replaced with actual policy and legally appropriate consent, server-side anti-spam/rate limiting and duplicate mitigation implemented, and end-to-end CRM test confirmed. Client-only honeypot and disabled button are not server-side protections.
+
+
+## Status update — 2026-12-07: Bitrix24 integration working; CRM architecture agreed
+
+**This section supersedes earlier pending/unverified integration notes above.** User confirmed end-to-end live submission of the «Стать дилером» form at https://standardhorizon.ru and verified lead fields in Bitrix24 on 2026-12-07.
+
+### Production API and form
+- Timeweb Cloud: `/opt/standardhorizon-api/server.js`, Node.js 22, systemd `standardhorizon-api.service`, local `127.0.0.1:3000`. Nginx HTTPS `/api/lead` proxies to the Node API.
+- Bitrix webhook is held securely in `/etc/standardhorizon-api/bitrix.env` as `BITRIX_WEBHOOK_URL`. **Never expose or commit the secret.**
+- Dealer form required fields: name, lastName, company, city, phone, email, comment. Backend validates them and calls Bitrix24 `crm.lead.add.json`.
+- CRM lead title: `STANDARD HORIZON - Стать дилером`. CRM source shown as `standardhorizon.ru` (current source ID configuration uses `REPEAT_SALE`).
+- Custom city field: `UF_CRM_1784115028279: city`; replaced earlier `ADDRESS_CITY` because user wants separate field «Город». Confirmed in CRM.
+- Custom lead field **«Тип обращения»**: `UF_CRM_1796670588` (single-select, **mandatory**, visible in filter and list). Values from `crm.lead.fields.json`:
+  - `863` — Заявка на дилерство
+  - `864` — Потенциальный клиент
+  - `865` — Коммерческий запрос
+  - `866` — Другое
+- Server code now includes `UF_CRM_1796670588: 863,` immediately after city mapping. User edited via Timeweb nano, verified syntax, restarted service, got `{"status":"ok"}` and **confirmed that the new test lead received the correct type**.
+- Server protects against duplicate phone+email submissions in a 10-minute window using an in-memory map. Nginx request rate limit was set to 30/hour with burst 2; recheck current config before changing it.
+- Commands for health/check: `node --check /opt/standardhorizon-api/server.js && sudo systemctl restart standardhorizon-api && sleep 2 && curl -sS http://127.0.0.1:3000/health`.
+- Timeweb browser console captures Ctrl+W (closes browser tab), so avoid nano Ctrl+W search. Use `sudo nano +116 /opt/standardhorizon-api/server.js` to jump near fields (line may shift).
+
+### CRM model agreed
+- КОМПАС-Р is a **distributor serving dealers**, not end customers. Leads exist to qualify prospective dealers.
+- Existing lead stages remain unchanged: Новый лид → В дозвон → В работе → Качественный лид / Некачественный лид. A qualified lead is converted to the client database; an unqualified one is not.
+- «Тип обращения» classifies lead purpose. **«Источник» is separate**: website, exhibition, cold call, recommendation, etc. Exhibition and cold calling are *not* lead types.
+- For manual entry, managers select one of the four mandatory lead types and the source. Website dealer form automatically sets type 863.
+- Commercial requests from **existing dealers** belong with the existing company/order/deal, not a new lead.
+- Proposed separate Bitrix24 **smart process «Обращения»**, not yet implemented, for technical consultations, documentation, service/warranty, product information, where-to-buy requests and other noncommercial inquiries.
+- Proposed process stages: Новое → В работе → Ожидаем ответ → Закрыто. Requests should be recorded even for unknown companies without adding them to the client database. For existing dealers link the request to their company. If a request reveals potential dealership interest, create a **separate lead** from the request (robot or REST API, implementation to be decided).
+- Do not claim smart process, conversion automation, or additional site form integration is already deployed. Confirm Bitrix24 tariff and permissions.
+
+### Next tasks and project separation
+1. Keep **Standard Horizon** project for website/catalog/UX and form-to-CRM integration.
+2. Create separate ChatGPT project **«КОМПАС-Р | CRM и автоматизация»** for Bitrix24 configuration, smart process «Обращения», dealer qualification, CRM analytics, and 1С:УТ integration.
+3. Build «Обращения» in Bitrix24, define fields/stages/owners and lead-creation workflow.
+4. Only then connect site technical/documentation forms to this smart process.
+5. For each new chat read this file, verify live code and deployment; avoid repeating completed work.
+
+**Security:** repository contains no webhook URLs, tokens, passwords or personal data of test leads.
