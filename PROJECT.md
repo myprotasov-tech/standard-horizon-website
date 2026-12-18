@@ -172,3 +172,33 @@ Resume **Nginx HTTPS reverse-proxy step** first, one terminal command or edit at
 5. For each new chat read this file, verify live code and deployment; avoid repeating completed work.
 
 **Security:** repository contains no webhook URLs, tokens, passwords or personal data of test leads.
+
+
+## Status update — 2026-12-18: Three contact form variants visually confirmed
+
+The user provided **three screenshots of the live Standard Horizon contact page** (`contact.html`), each with a different value selected in the same **«Тема обращения»** dropdown. These are **three states of one form**, not three separate forms.
+
+### 1. «Поиск дилера в регионе» (topic = `dealer`)
+- Visible fields: «Тема обращения» (required), «Ваше имя» (required), «Электронная почта» (required), «Телефон» (optional), «Город / регион» (required), «Сообщение» (required), consent checkbox, «Отправить сообщение».
+- «Модель радиостанции» is hidden and disabled.
+- Screenshot confirms layout: two-column pairs for topic/name and email/phone, full-width region and message, orange submit button.
+
+### 2. «Запрос технической документации» (topic = `documentation`)
+- Same fields as above, plus **«Модель радиостанции» (required)** between contact details and region.
+- The model is prefilled with `HX40E` when coming from the HX40E product page using query parameter `model=HX40E`.
+- Screenshot confirms the extra field appears and the same visual design is maintained.
+
+### 3. «Другой вопрос» (topic = `other`)
+- Same visible fields as «Поиск дилера в регионе»: topic, name, email, optional phone, required region, required message, consent checkbox, submit button.
+- Model field hidden and disabled.
+- The first screenshot showed the dropdown open with all three options and the «Другой вопрос» entry; user explicitly confirmed this is the third topic.
+
+### Source-code confirmation
+GitHub `contact.html` (main) was inspected 2026-12-18. It contains exactly one form with `id="contact-form"`, the three topic values `dealer`, `documentation`, `other`; email is required. `updateModelField()` toggles model field visibility, disabled state and required status based on `topic === 'documentation'`. Query parameters `topic` and `model` support preselection.
+**Important:** submit handler currently only displays «Отправка формы пока не подключена. Данные не переданы и не сохранены. Напишите нам на marketing@compas-r.ru.» No actual API submission is wired. Do not claim these forms already send data to Bitrix24.
+
+### Approved and next steps
+- The user provided screenshots for all three variants; the assistant recommended keeping the current visual layout and field behavior unchanged.
+- Intended destination: **separate Bitrix24 smart process «Обращения»**, preserving the selected topic in a dedicated field, **not CRM leads**. This smart process has **not yet been created**.
+- Next: create and configure «Обращения» in Bitrix24 (fields, stages, responsible users); then add a secure server endpoint in Timeweb and connect `contact.html` submit handler, test all three topics end to end.
+- Existing «Стать дилером» form and working `/api/lead` integration should not be modified.
