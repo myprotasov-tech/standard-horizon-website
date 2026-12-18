@@ -202,3 +202,12 @@ GitHub `contact.html` (main) was inspected 2026-12-18. It contains exactly one f
 - Intended destination: **separate Bitrix24 smart process «Обращения»**, preserving the selected topic in a dedicated field, **not CRM leads**. This smart process has **not yet been created**.
 - Next: create and configure «Обращения» in Bitrix24 (fields, stages, responsible users); then add a secure server endpoint in Timeweb and connect `contact.html` submit handler, test all three topics end to end.
 - Existing «Стать дилером» form and working `/api/lead` integration should not be modified.
+
+## Status update — 2026-12-18: Unified site header across all pages
+
+- User reported visual differences in top navigation on catalog and product pages versus the rest of the site.
+- Inspected seven HTML pages in `main`: catalog and HX40E used independent CSS with a 250px header logo versus the approved homepage's 285px logo; all pages used consistent mobile-layout.css.
+- Added shared `site-header.css`, loaded after existing stylesheets on all seven pages. It establishes the same logo dimensions, desktop navigation typography and gaps, and orange dealer CTA, while retaining approved mobile menu behavior.
+- Replaced catalog's embedded base64 header logo and HX40E's duplicate header-logo path with `../assets/images/home-inline-02.png`, identical to the existing home image (verified binary equality for catalog base64).
+- No product layouts, imagery, form processing or footer styles were changed.
+- Code consistency checked; published desktop/mobile visual verification by the user is still pending.

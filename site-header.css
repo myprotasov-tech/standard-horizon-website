@@ -1,0 +1,49 @@
+/* Standard Horizon: one canonical header for all pages.
+   Keep the desktop proportions approved on the homepage. Mobile menu
+   behavior and footer layout remain in mobile-layout.css. */
+.site-header .header-inner{gap:22px}
+.site-header .logo img{
+  display:block;
+  width:285px!important;
+  max-width:100%!important;
+  height:auto!important;
+}
+.site-header .nav,.site-header .nav a{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:16px!important;
+  font-weight:700!important;
+  font-style:normal!important;
+  letter-spacing:0!important;
+  line-height:1.35!important;
+  color:#14283b!important;
+  text-rendering:optimizeLegibility;
+}
+.site-header .nav{gap:26px}
+.site-header .nav a:hover,.site-header .nav a:focus-visible{
+  color:#f36a10!important;
+}
+.site-header .header-inner>.dealer-btn{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-weight:700!important;
+  font-style:normal!important;
+  letter-spacing:0!important;
+  line-height:1.25!important;
+  background:#f36a10!important;
+  color:#fff!important;
+}
+.site-header .header-inner>.dealer-btn:hover,
+.site-header .header-inner>.dealer-btn:focus-visible{background:#d94f00!important}
+@media(min-width:641px){
+  .site-header .header-inner>.dealer-btn{
+    font-size:13px!important;
+    padding:10px 15px!important;
+    border-radius:4px!important;
+  }
+}
+@media(max-width:640px){
+  .site-header .logo img{
+    width:min(200px,calc(100vw - 100px))!important;
+    max-height:48px!important;
+    object-fit:contain!important;
+  }
+}
