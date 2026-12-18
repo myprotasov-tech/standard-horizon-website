@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "hx40e",
+    "model": "HX40E",
+    "category": "handheld",
+    "description": "Ультракомпактная портативная морская УКВ радиостанция",
+    "image": "../assets/products/HX40E.jpg",
+    "detailPage": "../products/HX40E.html"
+  },
+  {
+    "slug": "hx210e",
+    "model": "HX210E",
+    "category": "handheld",
+    "description": "Портативная плавающая морская УКВ радиостанция",
+    "image": "../assets/products/HX210E.jpg",
+    "detailPage": null
+  },
+  {
+    "slug": "hx320e",
+    "model": "HX320E",
+    "category": "handheld",
+    "description": "Портативная плавающая морская УКВ радиостанция с Bluetooth и Type-C",
+    "image": "../assets/products/HX320E.jpg",
+    "detailPage": null
+  },
+  {
+    "slug": "hx380",
+    "model": "HX380",
+    "category": "handheld",
+    "description": "Портативная морская УКВ радиостанция с расширенным диапазоном 146-174 МГц",
+    "image": "../assets/products/HX380.jpg",
+    "detailPage": null
+  },
+  {
+    "slug": "hx400-is",
+    "model": "HX400 IS",
+    "category": "handheld",
+    "description": "Искробезопасная портативная морская УКВ радиостанция",
+    "image": "../assets/products/HX400IS.jpg",
+    "detailPage": null
+  },
+  {
+    "slug": "hx891bt-e",
+    "model": "HX891BT/E",
+    "category": "handheld",
+    "description": "Портативная плавающая морская УКВ радиостанция с ЦИВ, Bluetooth и GPS",
+    "image": "../assets/products/HX891BTE.jpg",
+    "detailPage": null
+  },
+  {
+    "slug": "gx1400",
+    "model": "GX1400",
+    "category": "fixed",
+    "description": "Компактная стационарная морская УКВ радиостанция с ЦИВ класса D",
+    "image": "../assets/products/GX1400.jpg",
+    "detailPage": null
+  },
+  {
+    "slug": "gx2410gps-e",
+    "model": "GX2410GPS/E",
+    "category": "fixed",
+    "description": "Стационарная морская УКВ радиостанция с ЦИВ класса D, приёмником АИС и СГУ",
+    "image": "../assets/products/GX2410GPS-E.jpg",
+    "detailPage": null
+  },
+  {
+    "slug": "gx6000e",
+    "model": "GX6000E",
+    "category": "fixed",
+    "description": "Стационарная морская УКВ радиостанция с ЦИВ класса D, независимым AIS приёмником и двухзонным СГУ",
+    "image": "../assets/products/GX6000E.jpg",
+    "detailPage": null
+  }
+]

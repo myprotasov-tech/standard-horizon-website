@@ -1,0 +1,32 @@
+name: Validate catalog content
+
+on:
+  pull_request:
+    paths:
+      - 'cms/**'
+      - 'catalog/index.html'
+      - '.github/workflows/deploy.yml'
+      - '.github/workflows/catalog-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check builder syntax
+        run: node --check cms/build-catalog.mjs
+      - name: Check Directus import Python syntax
+        run: python3 -m py_compile cms/import_directus.py
+      - name: Check Russian Directus labels script syntax
+        run: python3 -m py_compile cms/label_directus.py
+      - name: Check Directus preview script syntax
+        run: python3 -m py_compile cms/preview_directus.py
+      - name: Validate data and unchanged HTML output
+        run: node cms/build-catalog.mjs --check
