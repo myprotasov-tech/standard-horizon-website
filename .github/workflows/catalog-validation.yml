@@ -22,5 +22,7 @@ jobs:
           node-version: '22'
       - name: Check builder syntax
         run: node --check cms/build-catalog.mjs
+      - name: Check Directus import Python syntax
+        run: python3 -m py_compile cms/import_directus.py
       - name: Validate data and unchanged HTML output
         run: node cms/build-catalog.mjs --check
