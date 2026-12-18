@@ -1,6 +1,55 @@
 # Standard Horizon Russia — Project Record
 
-Updated: 2026-11-25. This document records approved decisions from project discussions. **The live files in `main` are authoritative for implemented code; verify filenames and behavior against GitHub before changing anything.**
+Updated: 2026-12-19. Current CMS progress is in the top status section; main branch remains authoritative for live code.nt records approved decisions from project discussions. **The live files in `main` are authoritative for implemented code; verify filenames and behavior against GitHub before changing anything.**
+
+
+## STATUS / RESUME FIRST — 2026-12-19: Directus CMS for Standard Horizon (working state)
+
+**Read this section first on resumption.** It supersedes any older CMS expectations. Implementation was guided by user-provided screenshots from Timeweb Cloud, server console, and Directus. These screenshots confirm operations below; they do not prove a completed live publishing integration.
+
+### User decisions and scope
+- Separate CMS per brand, potentially hosted on the same Timeweb server. **Only Standard Horizon is being configured now.** Inrico later; Caltta is already on an independent platform and is NOT part of this deployment.
+- Marketing and outside SEO specialists should eventually have separate least-privilege accounts and be able to publish within their permissions, without owner approvals.
+- Do not replace the public Standard Horizon design, modify working dealer lead integration, or alter the documentation-request/contact form UX.
+- **Documentation is distributed only upon request.** The site has a separate «Запрос технической документации» form, so do NOT create a public PDF/download/document library as previously proposed. Existing contact form's CRM submission was not connected at last source inspection on 2026-12-18; do not claim it is.
+- Use Directus (self-hosted) for Standard Horizon. Directus showed BSL 1.1 self-hosted annual revenue/funding/budget threshold USD 5m; user said organization currently below the threshold and completed project-owner registration. Revisit licensing if the relevant threshold is reached.
+
+### Timeweb / deployment: confirmed from screenshots (2026-12-18)
+- Server: WEBHOSTCR, public IPv4 `92.255.76.79`, Ubuntu 26.04.1 LTS, upgraded from 1 vCPU / 1 GB / 15 GB to **2 vCPU / 4 GB RAM / 30 GB NVMe**; ~25 GB free after resize.
+- Nginx and `standardhorizon-api` services both returned `active`; `curl -I https://standardhorizon.ru/` returned HTTP 200 after resize and after Docker install. Existing Bitrix24 API has not been re-tested with an actual lead in this CMS session.
+- Docker Engine 29.1.3, Docker Compose 2.40.3. Directus and PostgreSQL are running with Docker Compose under `/opt/standardhorizon-cms/`.
+- Files: `compose.yaml`, `compose.override.yaml` (image digest pins), root-readable secret file `.env` with `DB_PASSWORD`, `DIRECTUS_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`; **never print/share .env, passwords, bearer tokens or API credentials**. Private server path has permission 700; .env permission 600.
+- Containers: Directus **11.17.4** (as shown in UI), PostgreSQL 16; database, extensions, uploads stored in Docker volumes. DB not publicly exposed; Directus listens on `127.0.0.1:8055` only. Container health `/server/health` returned HTTP 200 `{"status":"ok"}`.
+- Subdomain: `cms.standardhorizon.ru` A record points to server 92.255.76.79. Nginx file `/etc/nginx/sites-available/cms.standardhorizon.ru` enabled, HTTPS reverse proxies to localhost:8055. Let's Encrypt certificate issued, expires **2027-03-18**; Certbot reported scheduled automatic renewal (verify actual renewal reload hook).
+- Public URL **https://cms.standardhorizon.ru/admin** loads Directus sign-in; user successfully logged in and registered project owner. Admin account email is private configuration, do not repeat in documentation.
+- Existing Nginx default site and public site remain separately configured. The ACME challenge required correcting `/var/www/letsencrypt/.well-known/acme-challenge` path permissions; subsequently 200. No additional manual backup was taken; existing Timeweb automatic disk backup showed 2026-12-18 00:05. **Before production CMS use, implement and test automated DB + uploads backups and restoration**, not just GitHub history.
+
+### Directus catalog (confirmed)
+- Collection **`products`** exists (non-singleton) with auto-increment `id`; optional fields `status`, `sort`, `date_created`, `user_created`, `date_updated`, `user_updated` enabled.
+- Imported **nine product records** from catalog already on website: HX40E, HX210E, HX320E, HX380, HX400 IS, HX891BT/E, GX1400, GX2410GPS/E, GX6000E. Each has slug, category, short description, legacy `image_path`, optional `detail_page`, and sort order.
+- Import output: 9 created, 0 skipped; later read-only validation showed **9 drafts, 0 published in CMS**, all nine match original catalog.
+- Ten custom fields created by import: `model`, `slug`, `category`, `description`, `image_path`, `detail_page`, `body`, `specifications`, `seo_title`, `seo_description`.
+- Applied Russian display labels for 16 fields through `label_directus.py --apply`; internal identifiers stay unchanged.
+- Added optional `main_image` as Directus **Image** relation (single file, UUID); create/select enabled; crop-to-fit OFF, letterbox ON, JPEG/PNG/WebP permitted. New image uploads have NOT been populated in the nine records and are NOT synchronized with the public site.
+- **No `documents` collection or file field should be created** unless user changes the policy; documentation stays request-only.
+- UI screenshots confirmed Product list of 9 and editable HX40E form.
+
+### GitHub source of truth / staged code
+- Repository `myprotasov-tech/standard-horizon-website`; main branch is the production website source.
+- **Unmerged draft PR #2**, branch `feature/content-admin-foundation`: https://github.com/myprotasov-tech/standard-horizon-website/pull/2
+- Staged files on feature branch: `cms/catalog.json` (9 products), `cms/build-catalog.mjs`, `cms/import_directus.py`, `cms/label_directus.py`, `cms/preview_directus.py`, `cms/README.md`, `catalog/index.html` with generator markers, `.github/workflows/deploy.yml` to build before deploying, and validation workflow. GitHub CI validation has succeeded.
+- **Important: staged GitHub branch is not merged into main and its new deploy process is NOT live.** It is incorrect to claim changing Directus status automatically publishes a product, or that product pages/SEO/images have already been connected to Directus.
+- Private server `/opt/standardhorizon-cms/` has scripts fetched from pinned PR commits and local `catalog.json`; `python3 preview_directus.py --check && python3 preview_directus.py --preview` succeeded (9 CMS records, 9 drafts, no differences). Preview saved to `/opt/standardhorizon-cms/catalog-preview.json`; **preview is not a deployment**.
+- Existing production catalog has nine visible models; product detail page exists for HX40E in main; most other detailed product pages are not yet present. Keep the existing nine catalog cards visible during any migration, even if CMS entries are still draft, until a deliberate release/approval of the new source-of-truth pipeline.
+
+### Resume point for next chat
+1. Do **not** make the user redo any installation, DNS, Nginx, Directus setup, import, labels, or the `main_image` field. Continue from a successfully created local `catalog-preview.json`.
+2. First examine current `main`, the staged feature branch and its PR, and verify whether CMS data have changed since the latest screenshot (specifically status and `main_image`).
+3. Implement safe, testable publication path **Directus → validation & generation (including optional image asset handling) → GitHub → Timeweb** with least-privilege server-side credentials, no token in browser. Add staging/dry-run, protect against inadvertently removing eight still-live draft products, sanitize rich-text content, validate URLs/SEO fields, and retain original visual design, public forms and CRM API.
+4. Test on HX40E first and verify live site only after deliberate rollout. Current HX40E page contains rich existing HTML/specs; do not overwrite it with incomplete CMS data. All 9 models should remain in public catalog throughout.
+5. Configure actual user roles/access policies (marketing vs outside SEO), separate user credentials, 2FA, audit, backup/restore for Postgres/uploads; none of those delegated accounts are confirmed created yet.
+6. Publication **not yet working**; draft/published toggle in Directus currently changes the CMS only. Avoid declaring completion. User prefers one safe step at a time with screenshot checks. Do not expose secrets and avoid publishing `cms/` or private files to the public document root.
+
 
 ## Repository and deployment
 - Repository: https://github.com/myprotasov-tech/standard-horizon-website
