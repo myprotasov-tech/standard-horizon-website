@@ -67,3 +67,54 @@
   .catch(error=>console.info('HX40E: static content fallback',error.message))
   .finally(()=>clearTimeout(timeout));
 })();
+
+
+/* Accessories: load published Directus records, preserving static markup on API errors. */
+(function(){
+ const panel=document.querySelector('#accessories');
+ if(!panel)return;
+ const grids=panel.querySelectorAll('.hx-acc-grid');
+ if(grids.length!==2)return;
+ const endpoint='https://cms.standardhorizon.ru/items/product_accessories?filter%5Bproduct%5D%5B_eq%5D=1&filter%5Bstatus%5D%5B_eq%5D=published&fields=id,name,description,image,category,sort&sort=sort&limit=100';
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),6000);
+ fetch(endpoint,{signal:controller.signal,credentials:'omit'})
+  .then(response=>{if(!response.ok)throw new Error('Accessories CMS HTTP '+response.status);return response.json()})
+  .then(json=>{
+   const items=Array.isArray(json.data)?json.data:null;
+   if(!items||!items.length)return;
+   const categories=['included','optional'];
+   const groups=categories.map(category=>items.filter(item=>item&&item.category===category&&typeof item.name==='string'&&item.name.trim()));
+   // Avoid replacing approved static content with partial or malformed CMS data.
+   if(groups.some(group=>group.length===0)||groups[0].length+groups[1].length!==items.length)return;
+   const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+   const newGrids=groups.map(group=>{
+    const fragment=document.createDocumentFragment();
+    for(const item of group){
+     const card=document.createElement('div');card.className='hx-acc-card';
+     const photo=document.createElement('div');photo.className='hx-acc-photo';
+     if(typeof item.image==='string'&&uuid.test(item.image)){
+      const img=document.createElement('img');img.loading='lazy';img.alt=item.name;
+      img.src='https://cms.standardhorizon.ru/assets/'+encodeURIComponent(item.image);
+      photo.append(img);
+     }
+     const info=document.createElement('div');
+     const description=typeof item.description==='string'?item.description.trim():'';
+     info.className='hx-acc-info'+(description?'':' hx-acc-info--name-only');
+     if(description){
+      const name=document.createElement('strong');name.textContent=item.name;
+      const p=document.createElement('p');p.textContent=description;
+      info.append(name,p);
+     }else{
+      const p=document.createElement('p');p.textContent=item.name;info.append(p);
+     }
+     card.append(photo,info);fragment.append(card);
+    }
+    return fragment;
+   });
+   grids[0].replaceChildren(newGrids[0]);
+   grids[1].replaceChildren(newGrids[1]);
+  })
+  .catch(error=>console.info('HX40E: static accessories fallback',error.message))
+  .finally(()=>clearTimeout(timeout));
+})();
