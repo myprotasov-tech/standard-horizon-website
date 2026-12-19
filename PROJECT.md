@@ -224,3 +224,13 @@ GitHub `contact.html` (main) was inspected 2026-12-18. It contains exactly one f
 ## 2026-12-19: HX40E CMS detail content
 - Public API confirmed by user to return published HX40E with populated `body` HTML and 15-line `specifications` text.
 - `products/hx40e.js` progressively loads those two fields on HX40E detail page; original static description and specifications remain as fallback on API failure. Existing tabs, hero, accessory cards and images are unchanged. Table rows are created with textContent, splitting each line at its first colon. Live visual/CORS verification pending.
+
+
+## 2026-12-19: HX40E accessories fully integrated and verified
+- Directus collection `product_accessories` created with fields `product` (relation to `products`), `name`, `description`, `image` (Directus file), `category` (`included` / `optional`), `sort`, `status`.
+- HX40E has `products.id=1`; 14 accessory records imported and published (7 included, 7 optional). All 14 source images uploaded to Directus and linked successfully.
+- Reusable import scripts: `scripts/import-hx40e-accessories.sql` and `scripts/upload-hx40e-images.py`; image uploader prompts locally for Directus credentials, no credentials committed.
+- `products/hx40e.js` now fetches `product_accessories` and renders cards in the approved two-grid layout; static markup remains fallback on failed requests. Final JS commit `f6c61b3568cb496683464ccf80e2d40e1ee17618` removes redundant `status` query filter.
+- Debugging: HTTP 403 was caused by missing `product_accessories` read permission in Directus **Public Policy**, not CORS. User configured custom Read permission with item filter `status = published`; Create/Update/Delete remain disabled. Live site then successfully reflected edited CAT460 description from CMS, confirming end-to-end operation.
+- User subsequently restored CAT460 description to `Гибкая антенна`.
+- Next proposed model: HX210E. Reuse CMS collection and frontend rendering pattern; do not assume its accessories or content are already populated.
