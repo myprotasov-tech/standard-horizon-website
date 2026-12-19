@@ -23,8 +23,10 @@
 (function(){
  const description=document.querySelector('#about');
  const specs=document.querySelector('#specs .hx-spec-table tbody');
+ const lead=document.querySelector('.hx-copy .hx-lead');
+ const photo=document.querySelector('.hx-photo img');
  if(!description&&!specs)return;
- const endpoint='https://cms.standardhorizon.ru/items/products?filter%5Bslug%5D%5B_eq%5D=hx40e&fields=model,slug,status,body,specifications';
+ const endpoint='https://cms.standardhorizon.ru/items/products?filter%5Bslug%5D%5B_eq%5D=hx40e&fields=model,slug,status,body,specifications,description,main_image';
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),6000);
  fetch(endpoint,{signal:controller.signal,credentials:'omit'})
@@ -32,6 +34,15 @@
   .then(json=>{
    const item=Array.isArray(json.data)?json.data.find(p=>p.slug==='hx40e'&&p.status==='published'):null;
    if(!item)return;
+   if(lead&&typeof item.description==='string'&&item.description.trim()){
+    lead.textContent=item.description.trim();
+   }
+   if(photo&&typeof item.main_image==='string'&&/^[0-9a-f-]{36}$/i.test(item.main_image)){
+    const imageUrl='https://cms.standardhorizon.ru/assets/'+encodeURIComponent(item.main_image);
+    const preload=new Image();
+    preload.onload=()=>{photo.src=imageUrl};
+    preload.src=imageUrl;
+   }
    if(description&&typeof item.body==='string'&&item.body.trim()){
     // The CMS content is authored by trusted site editors. Keep the existing tab heading.
     const wrapper=document.createElement('div');
