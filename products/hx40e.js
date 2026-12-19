@@ -75,7 +75,7 @@
  if(!panel)return;
  const grids=panel.querySelectorAll('.hx-acc-grid');
  if(grids.length!==2)return;
- const endpoint='https://cms.standardhorizon.ru/items/product_accessories?filter%5Bproduct%5D%5B_eq%5D=1&filter%5Bstatus%5D%5B_eq%5D=published&fields=id,name,description,image,category,sort&sort=sort&limit=100';
+ const endpoint='https://cms.standardhorizon.ru/items/product_accessories?filter%5Bproduct%5D%5B_eq%5D=1&fields=id,name,description,image,category,sort&sort=sort&limit=100';
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),6000);
  fetch(endpoint,{signal:controller.signal,credentials:'omit'})
