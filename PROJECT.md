@@ -211,3 +211,11 @@ GitHub `contact.html` (main) was inspected 2026-12-18. It contains exactly one f
 - Replaced catalog's embedded base64 header logo and HX40E's duplicate header-logo path with `../assets/images/home-inline-02.png`, identical to the existing home image (verified binary equality for catalog base64).
 - No product layouts, imagery, form processing or footer styles were changed.
 - Code consistency checked; published desktop/mobile visual verification by the user is still pending.
+
+
+## 2026-12-19: Directus CMS integration, phase 1
+- User confirmed Directus is the content management system; GitHub remains for site development/design.
+- Directus 11.17.4 at https://cms.standardhorizon.ru; Products collection has 9 models. Public Policy grants read only for published records with selected public fields; anonymous API verified: draft-only returned empty data, publishing HX40E returned one published product.
+- Added catalog/catalog-directus.js and linked it from catalog/index.html. Progressive enhancement updates the **description** of matching existing cards from published Directus records. Original nine HTML cards and approved design remain intact; no model disappears while draft. API failure, timeout or CORS block preserves static content.
+- **Not yet verified live:** browser CORS, Timeweb deployment, whether changing HX40E description in CMS updates the live catalog. Check this with user before expanding CMS-controlled fields.
+- Future: fully CMS-driven catalog and product detail content, media uploads, homepage/other pages, editor roles. Do not remove static fallback until all nine records are published and complete. Never put API tokens in frontend.
