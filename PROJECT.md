@@ -219,3 +219,8 @@ GitHub `contact.html` (main) was inspected 2026-12-18. It contains exactly one f
 - Added catalog/catalog-directus.js and linked it from catalog/index.html. Progressive enhancement updates the **description** of matching existing cards from published Directus records. Original nine HTML cards and approved design remain intact; no model disappears while draft. API failure, timeout or CORS block preserves static content.
 - **Not yet verified live:** browser CORS, Timeweb deployment, whether changing HX40E description in CMS updates the live catalog. Check this with user before expanding CMS-controlled fields.
 - Future: fully CMS-driven catalog and product detail content, media uploads, homepage/other pages, editor roles. Do not remove static fallback until all nine records are published and complete. Never put API tokens in frontend.
+
+
+## 2026-12-19: HX40E CMS detail content
+- Public API confirmed by user to return published HX40E with populated `body` HTML and 15-line `specifications` text.
+- `products/hx40e.js` progressively loads those two fields on HX40E detail page; original static description and specifications remain as fallback on API failure. Existing tabs, hero, accessory cards and images are unchanged. Table rows are created with textContent, splitting each line at its first colon. Live visual/CORS verification pending.

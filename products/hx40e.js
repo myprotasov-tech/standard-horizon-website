@@ -17,3 +17,42 @@
  window.addEventListener('hashchange',()=>activate(location.hash.slice(1)||'about',false));
 })();
 
+
+
+/* Directus progressive enhancement: keep the approved static content as fallback. */
+(function(){
+ const description=document.querySelector('#about');
+ const specs=document.querySelector('#specs .hx-spec-table tbody');
+ if(!description&&!specs)return;
+ const endpoint='https://cms.standardhorizon.ru/items/products?filter%5Bslug%5D%5B_eq%5D=hx40e&fields=model,slug,status,body,specifications';
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),6000);
+ fetch(endpoint,{signal:controller.signal,credentials:'omit'})
+  .then(response=>{if(!response.ok)throw new Error('CMS HTTP '+response.status);return response.json()})
+  .then(json=>{
+   const item=Array.isArray(json.data)?json.data.find(p=>p.slug==='hx40e'&&p.status==='published'):null;
+   if(!item)return;
+   if(description&&typeof item.body==='string'&&item.body.trim()){
+    // The CMS content is authored by trusted site editors. Keep the existing tab heading.
+    const wrapper=document.createElement('div');
+    wrapper.innerHTML=item.body;
+    if(wrapper.querySelector('p,ul,ol,h3,h4')){
+     description.replaceChildren(description.querySelector('h2').cloneNode(true),...Array.from(wrapper.childNodes));
+    }
+   }
+   if(specs&&typeof item.specifications==='string'&&item.specifications.trim()){
+    const lines=item.specifications.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    const rows=[];
+    for(const line of lines){
+     const separator=line.indexOf(':');
+     if(separator<1)continue;
+     const th=document.createElement('th');th.scope='row';th.textContent=line.slice(0,separator).trim();
+     const td=document.createElement('td');td.textContent=line.slice(separator+1).trim();
+     const tr=document.createElement('tr');tr.append(th,td);rows.push(tr);
+    }
+    if(rows.length>=10)specs.replaceChildren(...rows);
+   }
+  })
+  .catch(error=>console.info('HX40E: static content fallback',error.message))
+  .finally(()=>clearTimeout(timeout));
+})();
